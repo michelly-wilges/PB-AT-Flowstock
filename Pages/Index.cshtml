@@ -1,0 +1,30 @@
+﻿@page
+@model IndexModel
+
+<h2>FlowStock</h2>
+
+<p style="color:#666; margin-bottom:30px;">Simple and smart inventory management system</p>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:20px; max-width:800px;">
+
+    <a class="card" href="/Products/Index">
+        <h5>Products</h5>
+        <p style="font-size:0.85rem; color:#666;">Register and manage all products</p>
+    </a>
+
+    <a class="card" href="/Suppliers/Index">
+        <h5>Suppliers</h5>
+        <p style="font-size:0.85rem; color:#666;">Control suppliers and contacts</p>
+    </a>
+
+    <a class="card" href="/StockMovements/Index">
+        <h5>Transactions</h5>
+        <p style="font-size:0.85rem; color:#666;">Track product movements</p>
+    </a>
+
+    <a class="card" href="/Lots/Index">
+        <h5>Lots</h5>
+        <p style="font-size:0.85rem; color:#666;">Manage lots and expiration</p>
+    </a>
+
+</div>

@@ -1,0 +1,36 @@
+@page
+@model FlowStock_Backend.Pages.Suppliers.IndexModel
+
+<h2>Suppliers</h2>
+
+<table border="1">
+
+    <tr>
+        <th>Name</th>
+        <th>CNPJ</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Delivery Days</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model.Suppliers)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Cnpj</td>
+            <td>@item.Email</td>
+            <td>@item.Phone</td>
+            <td>@item.DeliveryDays</td>
+
+            <td>
+                <a class="btn-link-edit" href="/Suppliers/Edit/@item.Id">Edit</a>
+                <a class="btn-link-delete" href="/Suppliers/Delete/@item.Id"
+                   onclick="return confirm('Delete this supplier?')">Delete</a>
+            </td>
+        </tr>
+    }
+
+</table>
+
+<a class="btn-secondary-link" href="/Suppliers/Create">+ Add New Supplier</a>

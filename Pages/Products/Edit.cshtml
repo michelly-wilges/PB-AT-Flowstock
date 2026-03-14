@@ -1,0 +1,42 @@
+@page "{id:int}"
+@model FlowStock_Backend.Pages.Products.EditModel
+
+<h2>Edit Product</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Product.Id" />
+
+    <div>
+        <label>Name</label>
+        <input asp-for="Product.Name" />
+    </div>
+
+    <div>
+        <label>Barcode</label>
+        <input asp-for="Product.Barcode" />
+    </div>
+
+    <div>
+        <label>Description</label>
+        <input asp-for="Product.Description" />
+    </div>
+
+    <div>
+        <label>Price</label>
+        <input asp-for="Product.Price" />
+    </div>
+
+    <div>
+        <label>Quantity</label>
+        <input asp-for="Product.Quantity" />
+    </div>
+
+    <div>
+        <label>Minimum Stock</label>
+        <input asp-for="Product.MinimumStock" />
+    </div>
+
+    <button type="submit">Save</button>
+    <a href="/Products/Index">Cancel</a>
+
+</form>

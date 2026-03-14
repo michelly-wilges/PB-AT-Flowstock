@@ -1,0 +1,36 @@
+@page
+@model FlowStock_Backend.Pages.Lots.CreateModel
+
+<h2>Register Lot</h2>
+
+<form method="post">
+
+    <div>
+        <label>Product</label>
+        <select asp-for="Lot.ProductId">
+            @foreach (var p in Model.Products)
+            {
+            <option value="@p.Id">@p.Name</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>Lot Number</label>
+        <input asp-for="Lot.Number" />
+    </div>
+
+    <div>
+        <label>Expiration Date</label>
+        <input asp-for="Lot.ExpirationDate" type="date" />
+    </div>
+
+    <div>
+        <label>Quantity</label>
+        <input asp-for="Lot.Quantity" />
+    </div>
+
+    <button type="submit">Save</button>
+    <a href="/Lots/Index">Cancel</a>
+
+</form>

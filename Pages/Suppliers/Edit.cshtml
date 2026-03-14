@@ -1,0 +1,38 @@
+@page "{id:int}"
+@model FlowStock_Backend.Pages.Suppliers.EditModel
+
+<h2>Edit Supplier</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Supplier.Id" />
+
+    <div>
+        <label>Name</label>
+        <input asp-for="Supplier.Name" />
+    </div>
+
+    <div>
+        <label>CNPJ</label>
+        <input asp-for="Supplier.Cnpj" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Supplier.Email" />
+    </div>
+
+    <div>
+        <label>Phone</label>
+        <input asp-for="Supplier.Phone" />
+    </div>
+
+    <div>
+        <label>Delivery Days</label>
+        <input asp-for="Supplier.DeliveryDays" />
+    </div>
+
+    <button type="submit">Save</button>
+    <a href="/Suppliers/Index">Cancel</a>
+
+</form>

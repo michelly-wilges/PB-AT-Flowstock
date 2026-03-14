@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FlowStock</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <nav class="top-nav">
+        <span class="top-nav-brand">FlowStock</span>
+        <div class="top-nav-links">
+            <a asp-page="/Index">Home</a>
+            <a asp-page="/Products/Index">Products</a>
+            <a asp-page="/Suppliers/Index">Suppliers</a>
+            <a asp-page="/StockMovements/Index">Transactions</a>
+            <a asp-page="/Lots/Index">Lots</a>
+        </div>
+    </nav>
+
+    <div class="page-content">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="page-footer">
+        <div>&copy; @DateTime.Now.Year - FlowStock</div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

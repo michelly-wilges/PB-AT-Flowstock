@@ -1,0 +1,239 @@
+/* BASE */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background: #ffffff;
+    color: #333;
+}
+
+/* NAV */
+.top-nav {
+    display: flex;
+    align-items: center;
+    padding: 16px 40px;
+    border-bottom: 1px solid #e0e0e0;
+    background: white;
+    gap: 40px;
+}
+
+.top-nav-brand {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: 0.5px;
+}
+
+.top-nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+    .top-nav-links a {
+        text-decoration: none;
+        color: #555;
+        font-size: 0.95rem;
+    }
+
+        .top-nav-links a:hover {
+            color: steelblue;
+        }
+
+/* PAGE */
+.page-content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 40px;
+}
+
+/* FOOTER */
+.page-footer {
+    border-top: 1px solid #e0e0e0;
+    padding: 20px 40px;
+    color: #aaa;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 60px;
+}
+
+/* HEADINGS */
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+h3 {
+    font-size: 1.3rem;
+    color: #333;
+}
+
+/* LINKS */
+a {
+    color: steelblue;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 24px;
+}
+
+thead {
+    border-bottom: 2px solid #e0e0e0;
+}
+
+    thead th {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #888;
+        padding: 10px 12px;
+        font-weight: 600;
+    }
+
+tbody td {
+    padding: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.95rem;
+}
+
+tbody tr:hover {
+    background: #fafafa;
+}
+
+/* FORMS */
+.form-group {
+    margin-bottom: 16px;
+    max-width: 420px;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #555;
+}
+
+input, select {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+    input:focus, select:focus {
+        border-color: steelblue;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(70,130,180,0.15);
+    }
+
+/* BUTTONS */
+button[type="submit"], .btn-primary {
+    background: steelblue;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+    button[type="submit"]:hover, .btn-primary:hover {
+        background: #3a7bbf;
+        color: white;
+    }
+
+.btn-link-edit {
+    color: steelblue;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-right: 12px;
+}
+
+.btn-link-delete {
+    color: #c0392b;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.btn-link-edit:hover {
+    text-decoration: underline;
+}
+
+.btn-link-delete:hover {
+    text-decoration: underline;
+}
+
+.btn-secondary-link {
+    display: inline-block;
+    margin-top: 24px;
+    color: steelblue;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border: 1px solid steelblue;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+    .btn-secondary-link:hover {
+        background: steelblue;
+        color: white;
+    }
+
+/* CARDS */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin-top: 32px;
+}
+
+.card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 28px 20px;
+    background: white;
+    text-align: center;
+    transition: 0.2s;
+    text-decoration: none;
+    color: #333;
+    display: block;
+}
+
+    .card:hover {
+        border-color: steelblue;
+        color: steelblue;
+        text-decoration: none;
+    }
+
+    .card h5 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .card p {
+        font-size: 0.82rem;
+        color: #888;
+        margin: 0;
+    }
+
+/* ALERTS */
+.alert-low-stock {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    color: #795548;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}

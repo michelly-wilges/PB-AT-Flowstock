@@ -1,0 +1,31 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using FlowStock_Backend.Data;
+using FlowStock_Backend.Models;
+
+namespace FlowStock_Backend.Pages.Suppliers
+{
+    public class EditModel : PageModel
+    {
+        private readonly ApplicationDbContext _context;
+
+        public EditModel(ApplicationDbContext context) => _context = context;
+
+        [BindProperty]
+        public Supplier Supplier { get; set; }
+
+        public IActionResult OnGet(int id)
+        {
+            Supplier = _context.Suppliers.Find(id);
+            if (Supplier == null) return NotFound();
+            return Page();
+        }
+
+        public IActionResult OnPost()
+        {
+            _context.Suppliers.Update(Supplier);
+            _context.SaveChanges();
+            return RedirectToPage("/Suppliers/Index");
+        }
+    }
+}

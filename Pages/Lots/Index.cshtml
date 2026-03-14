@@ -1,0 +1,46 @@
+@page
+@model FlowStock_Backend.Pages.Lots.IndexModel
+
+<h2>Lots</h2>
+
+<table border="1">
+
+    <tr>
+        <th>Product</th>
+        <th>Lot Number</th>
+        <th>Expiration Date</th>
+        <th>Quantity</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (var item in Model.Lots)
+    {
+    <tr>
+        <td>@item.Product.Name</td>
+        <td>@item.Number</td>
+        <td>@(item.ExpirationDate.HasValue ? item.ExpirationDate.Value.ToShortDateString() : "N/A")</td>
+        <td>@item.Quantity</td>
+        <td>
+            @if (!item.ExpirationDate.HasValue)
+            {
+            <span style="color:gray">N/A</span>
+            }
+            else if (item.ExpirationDate < DateTime.Now)
+            {
+            <span style="color:red">? Expired</span>
+            }
+            else if (item.ExpirationDate < DateTime.Now.AddDays(30))
+            {
+            <span style="color:orange">? Expiring Soon</span>
+            }
+            else
+            {
+            <span style="color:green">OK</span>
+            }
+        </td>
+    </tr>
+    }
+
+</table>
+
+<a class="btn-secondary-link" href="/Lots/Create">+ Add New Lot</a>
