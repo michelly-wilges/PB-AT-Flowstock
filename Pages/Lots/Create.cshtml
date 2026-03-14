@@ -1,4 +1,4 @@
-@page
+﻿@page
 @model FlowStock_Backend.Pages.Lots.CreateModel
 
 <h2>Register Lot</h2>
@@ -10,7 +10,7 @@
         <select asp-for="Lot.ProductId">
             @foreach (var p in Model.Products)
             {
-            <option value="@p.Id">@p.Name</option>
+                <option value="@p.Id">@p.Name</option>
             }
         </select>
     </div>

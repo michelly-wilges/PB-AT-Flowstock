@@ -1,10 +1,11 @@
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using FlowStock_Backend.Data;
 using FlowStock_Backend.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace FlowStock_Backend.Pages.Products
 {
-    public class IndexModel : PageModel
+    public class IndexModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
 
@@ -15,9 +16,12 @@ namespace FlowStock_Backend.Pages.Products
             _context = context;
         }
 
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            var check = CheckLogin();
+            if (check != null) return check;
             Products = _context.Products.ToList();
+            return Page();
         }
     }
 }

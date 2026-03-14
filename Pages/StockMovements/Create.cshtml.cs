@@ -5,7 +5,7 @@ using FlowStock_Backend.Models;
 
 namespace FlowStock_Backend.Pages.StockMovements
 {
-    public class CreateModel : PageModel
+    public class CreateModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
 
@@ -19,9 +19,12 @@ namespace FlowStock_Backend.Pages.StockMovements
 
         public List<Product> Products { get; set; }
 
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            var check = CheckLogin();
+            if (check != null) return check;
             Products = _context.Products.ToList();
+            return Page();
         }
 
         public IActionResult OnPost()

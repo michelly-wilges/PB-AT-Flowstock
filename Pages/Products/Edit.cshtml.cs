@@ -5,7 +5,7 @@ using FlowStock_Backend.Models;
 
 namespace FlowStock_Backend.Pages.Products
 {
-    public class EditModel : PageModel
+    public class EditModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
 
@@ -16,6 +16,8 @@ namespace FlowStock_Backend.Pages.Products
 
         public IActionResult OnGet(int id)
         {
+            var check = CheckLogin();
+            if (check != null) return check;
             Product = _context.Products.Find(id);
             if (Product == null) return NotFound();
             return Page();

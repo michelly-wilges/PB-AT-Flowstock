@@ -20,6 +20,10 @@
             <a asp-page="/StockMovements/Index">Transactions</a>
             <a asp-page="/Lots/Index">Lots</a>
         </div>
+        <div style="margin-left:auto; display:flex; align-items:center; gap:16px;">
+            <span style="font-size:0.9rem; color:#888;">@Context.Session.GetString("UserName")</span>
+            <a asp-page="/Logout" style="font-size:0.9rem; color:#c0392b; text-decoration:none;">Logout</a>
+        </div>
     </nav>
 
     <div class="page-content">

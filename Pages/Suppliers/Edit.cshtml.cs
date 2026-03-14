@@ -5,7 +5,7 @@ using FlowStock_Backend.Models;
 
 namespace FlowStock_Backend.Pages.Suppliers
 {
-    public class EditModel : PageModel
+    public class EditModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
 
@@ -16,6 +16,9 @@ namespace FlowStock_Backend.Pages.Suppliers
 
         public IActionResult OnGet(int id)
         {
+            var check = CheckLogin();
+            if (check != null) return check;
+
             Supplier = _context.Suppliers.Find(id);
             if (Supplier == null) return NotFound();
             return Page();

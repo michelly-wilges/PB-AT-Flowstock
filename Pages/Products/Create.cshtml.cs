@@ -5,7 +5,7 @@ using FlowStock_Backend.Data;
 
 namespace FlowStock_Backend.Pages.Products
 {
-    public class CreateModel : PageModel
+    public class CreateModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
 
@@ -19,8 +19,11 @@ namespace FlowStock_Backend.Pages.Products
 
         public string ErrorMessage { get; set; }
 
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            var check = CheckLogin();
+            if (check != null) return check;
+            return Page();
         }
 
         public IActionResult OnPost()

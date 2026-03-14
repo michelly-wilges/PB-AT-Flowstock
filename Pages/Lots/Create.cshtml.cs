@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace FlowStock_Backend.Pages.Lots
 {
-    public class CreateModel : PageModel
+    public class CreateModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
         public CreateModel(ApplicationDbContext context) => _context = context;
@@ -15,9 +15,12 @@ namespace FlowStock_Backend.Pages.Lots
         public Lot Lot { get; set; }
         public List<Product> Products { get; set; }
 
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            var check = CheckLogin();
+            if (check != null) return check;
             Products = _context.Products.ToList();
+            return Page();
         }
 
         public IActionResult OnPost()
