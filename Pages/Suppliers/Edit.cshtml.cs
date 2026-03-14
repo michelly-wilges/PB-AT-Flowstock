@@ -19,6 +19,10 @@ namespace FlowStock_Backend.Pages.Suppliers
             var check = CheckLogin();
             if (check != null) return check;
 
+            var role = HttpContext.Session.GetString("UserRole");
+            if (role != "Administrador" && role != "Gestor")
+                return RedirectToPage("/Index");
+
             Supplier = _context.Suppliers.Find(id);
             if (Supplier == null) return NotFound();
             return Page();

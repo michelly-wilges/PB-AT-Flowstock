@@ -1,0 +1,34 @@
+﻿@page "{id:int}"
+@model FlowStock_Backend.Pages.Users.EditModel
+<h2>Edit User</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="User.Id" />
+    <div class="form-group">
+        <label>Name</label>
+        <input asp-for="User.Name" />
+    </div>
+    <div class="form-group">
+        <label>CPF</label>
+        <input asp-for="User.Cpf" />
+    </div>
+    <div class="form-group">
+        <label>Email</label>
+        <input asp-for="User.Email" type="email" />
+    </div>
+    <div class="form-group">
+        <label>Password</label>
+        <input asp-for="User.Password" type="password" />
+    </div>
+    <div class="form-group">
+        <label>Profile</label>
+        <select asp-for="User.AccessProfileId">
+            @foreach (var p in Model.Profiles)
+            {
+                <option value="@p.Id">@p.ProfileName</option>
+            }
+        </select>
+    </div>
+    <button type="submit">Save</button>
+    <a class="btn-secondary-link" href="/Users/Index">Cancel</a>
+</form>

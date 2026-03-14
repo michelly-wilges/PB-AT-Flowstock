@@ -27,11 +27,11 @@
             }
             else if (item.ExpirationDate < DateTime.Now)
             {
-            <span style="color:red">? Expired</span>
+            <span style="color:red">Expired</span>
             }
             else if (item.ExpirationDate < DateTime.Now.AddDays(30))
             {
-            <span style="color:orange">? Expiring Soon</span>
+            <span style="color:orange">Expiring Soon</span>
             }
             else
             {

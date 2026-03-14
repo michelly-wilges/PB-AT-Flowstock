@@ -12,18 +12,32 @@
 <body>
 
     <nav class="top-nav">
+
         <span class="top-nav-brand">FlowStock</span>
+
         <div class="top-nav-links">
             <a asp-page="/Index">Home</a>
             <a asp-page="/Products/Index">Products</a>
-            <a asp-page="/Suppliers/Index">Suppliers</a>
+
+            @if (Context.Session.GetString("UserRole") == "Administrador" ||
+                        Context.Session.GetString("UserRole") == "Gestor")
+            {
+                <a asp-page="/Suppliers/Index">Suppliers</a>
+            }
+
             <a asp-page="/StockMovements/Index">Transactions</a>
             <a asp-page="/Lots/Index">Lots</a>
         </div>
+
         <div style="margin-left:auto; display:flex; align-items:center; gap:16px;">
             <span style="font-size:0.9rem; color:#888;">@Context.Session.GetString("UserName")</span>
             <a asp-page="/Logout" style="font-size:0.9rem; color:#c0392b; text-decoration:none;">Logout</a>
         </div>
+
+        @if (Context.Session.GetString("UserRole") == "Administrador")
+        {
+            <a asp-page="/Users/Index">Users</a>
+        }
     </nav>
 
     <div class="page-content">

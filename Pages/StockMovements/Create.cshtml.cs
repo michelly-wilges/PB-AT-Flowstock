@@ -8,21 +8,17 @@ namespace FlowStock_Backend.Pages.StockMovements
     public class CreateModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
-
-        public CreateModel(ApplicationDbContext context)
-        {
-            _context = context;
-        }
+        public CreateModel(ApplicationDbContext context) => _context = context;
 
         [BindProperty]
         public StockMovement StockMovement { get; set; }
-
         public List<Product> Products { get; set; }
 
         public IActionResult OnGet()
         {
             var check = CheckLogin();
             if (check != null) return check;
+
             Products = _context.Products.ToList();
             return Page();
         }
@@ -30,7 +26,6 @@ namespace FlowStock_Backend.Pages.StockMovements
         public IActionResult OnPost()
         {
             var product = _context.Products.Find(StockMovement.ProductId);
-
             if (product != null)
             {
                 if (StockMovement.Type == "IN")
@@ -41,12 +36,19 @@ namespace FlowStock_Backend.Pages.StockMovements
                 {
                     product.Quantity -= StockMovement.Quantity;
                 }
+                else if (StockMovement.Type == "LOSS")
+                {
+                    product.Quantity -= StockMovement.Quantity;
+                    StockMovement.Reason = string.IsNullOrEmpty(StockMovement.Reason)
+                        ? "Loss by expiration"
+                        : StockMovement.Reason;
+                }
             }
 
+            StockMovement.Date = DateTime.Now;
             _context.StockMovements.Add(StockMovement);
             _context.SaveChanges();
-
-            return RedirectToPage("/Products/Index");
+            return RedirectToPage("/StockMovements/Index");
         }
     }
 }

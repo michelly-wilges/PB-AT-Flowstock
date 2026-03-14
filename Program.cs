@@ -27,9 +27,10 @@ using (var scope = app.Services.CreateScope())
 
     if (!context.AccessProfiles.Any())
     {
-        var adminProfile = new AccessProfile { ProfileName = "Admin" };
-        var operatorProfile = new AccessProfile { ProfileName = "Operator" };
-        context.AccessProfiles.AddRange(adminProfile, operatorProfile);
+        var adminProfile = new AccessProfile { ProfileName = "Administrador" };
+        var gestorProfile = new AccessProfile { ProfileName = "Gestor" };
+        var operatorProfile = new AccessProfile { ProfileName = "Operador" };
+        context.AccessProfiles.AddRange(adminProfile, gestorProfile, operatorProfile);
         context.SaveChanges();
 
         context.Users.Add(new User

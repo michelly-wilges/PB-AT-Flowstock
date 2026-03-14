@@ -1,0 +1,46 @@
+﻿@page
+@model FlowStock_Backend.Pages.Users.IndexModel
+<h2>User Management</h2>
+
+@if (!Model.Users.Any())
+{
+    <p style="color:#888; margin-top:20px;">No users registered yet.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>CPF</th>
+                <th>Email</th>
+                <th>Profile</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Users)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Cpf</td>
+                    <td>@item.Email</td>
+                    <td>@item.AccessProfile.ProfileName</td>
+                    <td style="color: @(item.Active ? "green" : "red")">
+                        @(item.Active ? "Active" : "Inactive")
+                    </td>
+                    <td>
+                        <a class="btn-link-edit" href="/Users/Edit/@item.Id">Edit</a>
+                        <a class="btn-link-delete" href="/Users/Toggle/@item.Id"
+                           onclick="return confirm('@(item.Active ? "Deactivate" : "Activate") this user?')">
+                            @(item.Active ? "Deactivate" : "Activate")
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a class="btn-secondary-link" href="/Users/Create">+ Add New User</a>

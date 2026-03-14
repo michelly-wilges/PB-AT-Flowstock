@@ -21,7 +21,7 @@
                 <td>@item.Product.Name</td>
                 <td style="color: @(item.Type == "IN" ? "green" : "red")">@item.Type</td>
                 <td>@item.Quantity</td>
-                <td>@item.Reason</td>
+                <td style="color:#888;">@(string.IsNullOrEmpty(item.Reason) ? "—" : item.Reason)</td>
             </tr>
         }
     </tbody>
