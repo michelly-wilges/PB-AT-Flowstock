@@ -8,7 +8,13 @@ namespace FlowStock_Backend.Pages.Users
     public class CreateModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
-        public CreateModel(ApplicationDbContext context) => _context = context;
+        private readonly AuditService _audit;
+
+        public CreateModel(ApplicationDbContext context, AuditService audit)
+        {
+            _context = context;
+            _audit = audit;
+        }
 
         [BindProperty]
         public User User { get; set; }
@@ -37,9 +43,14 @@ namespace FlowStock_Backend.Pages.Users
             }
 
             User.Active = true;
-            _context.Users.Add(User);
             User.Login = User.Cpf;
+            _context.Users.Add(User);
             _context.SaveChanges();
+
+            _audit.Log("Create", "User",
+                HttpContext.Session.GetString("UserName"),
+                $"User: {User.Name}");
+
             return RedirectToPage("/Users/Index");
         }
     }

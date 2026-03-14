@@ -1,6 +1,5 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,13 +7,9 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-
 <body>
-
     <nav class="top-nav">
-
         <span class="top-nav-brand">FlowStock</span>
-
         <div class="top-nav-links">
             <a asp-page="/Index">Home</a>
             <a asp-page="/Products/Index">Products</a>
@@ -23,21 +18,22 @@
                         Context.Session.GetString("UserRole") == "Gestor")
             {
                 <a asp-page="/Suppliers/Index">Suppliers</a>
+                <a asp-page="/Reports/Index">Reports</a>
             }
 
             <a asp-page="/StockMovements/Index">Transactions</a>
             <a asp-page="/Lots/Index">Lots</a>
-        </div>
 
+            @if (Context.Session.GetString("UserRole") == "Administrador")
+            {
+                <a asp-page="/Users/Index">Users</a>
+                <a asp-page="/AuditLogs/Index">Audit Log</a>
+            }
+        </div>
         <div style="margin-left:auto; display:flex; align-items:center; gap:16px;">
             <span style="font-size:0.9rem; color:#888;">@Context.Session.GetString("UserName")</span>
             <a asp-page="/Logout" style="font-size:0.9rem; color:#c0392b; text-decoration:none;">Logout</a>
         </div>
-
-        @if (Context.Session.GetString("UserRole") == "Administrador")
-        {
-            <a asp-page="/Users/Index">Users</a>
-        }
     </nav>
 
     <div class="page-content">
@@ -54,6 +50,5 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
-
 </body>
 </html>

@@ -17,5 +17,6 @@ namespace FlowStock_Backend.Data
         public DbSet<User> Users { get; set; }
         public DbSet<AccessProfile> AccessProfiles { get; set; }
         public DbSet<Alert> Alerts { get; set; }
+        public DbSet<AuditLog> AuditLogs { get; set; }
     }
 }

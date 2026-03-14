@@ -8,8 +8,13 @@ namespace FlowStock_Backend.Pages.Products
     public class EditModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
+        private readonly AuditService _audit;
 
-        public EditModel(ApplicationDbContext context) => _context = context;
+        public EditModel(ApplicationDbContext context, AuditService audit)
+        {
+            _context = context;
+            _audit = audit;
+        }
 
         [BindProperty]
         public Product Product { get; set; }
@@ -27,6 +32,11 @@ namespace FlowStock_Backend.Pages.Products
         {
             _context.Products.Update(Product);
             _context.SaveChanges();
+
+            _audit.Log("Edit", "Product",
+                HttpContext.Session.GetString("UserName"),
+                $"Product: {Product.Name}");
+
             return RedirectToPage("/Products/Index");
         }
     }

@@ -8,7 +8,13 @@ namespace FlowStock_Backend.Pages.Users
     public class EditModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
-        public EditModel(ApplicationDbContext context) => _context = context;
+        private readonly AuditService _audit;
+
+        public EditModel(ApplicationDbContext context, AuditService audit)
+        {
+            _context = context;
+            _audit = audit;
+        }
 
         [BindProperty]
         public User User { get; set; }
@@ -32,6 +38,11 @@ namespace FlowStock_Backend.Pages.Users
         {
             _context.Users.Update(User);
             _context.SaveChanges();
+
+            _audit.Log("Edit", "User",
+                HttpContext.Session.GetString("UserName"),
+                $"User: {User.Name}");
+
             return RedirectToPage("/Users/Index");
         }
     }

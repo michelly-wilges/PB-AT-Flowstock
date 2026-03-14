@@ -8,16 +8,17 @@ namespace FlowStock_Backend.Pages.Products
     public class CreateModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
+        private readonly AuditService _audit;
 
-        public CreateModel(ApplicationDbContext context)
+        public CreateModel(ApplicationDbContext context, AuditService audit)
         {
             _context = context;
+            _audit = audit;
         }
 
         [BindProperty]
         public Product Product { get; set; }
-
-        public string ErrorMessage { get; set; }
+        public string? ErrorMessage { get; set; }
 
         public IActionResult OnGet()
         {
@@ -28,18 +29,17 @@ namespace FlowStock_Backend.Pages.Products
 
         public IActionResult OnPost()
         {
-            if (!ModelState.IsValid)
-            {
-                ErrorMessage = "Please fill in all required fields.";
-                return Page();
-            }
-
             try
             {
                 Product.Barcode = Product.Barcode ?? "";
                 Product.Description = Product.Description ?? "";
                 _context.Products.Add(Product);
                 _context.SaveChanges();
+
+                _audit.Log("Create", "Product",
+                    HttpContext.Session.GetString("UserName"),
+                    $"Product: {Product.Name}");
+
                 return RedirectToPage("/Products/Index");
             }
             catch (Exception ex)

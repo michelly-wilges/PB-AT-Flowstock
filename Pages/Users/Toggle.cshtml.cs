@@ -7,7 +7,13 @@ namespace FlowStock_Backend.Pages.Users
     public class ToggleModel : BasePageModel
     {
         private readonly ApplicationDbContext _context;
-        public ToggleModel(ApplicationDbContext context) => _context = context;
+        private readonly AuditService _audit;
+
+        public ToggleModel(ApplicationDbContext context, AuditService audit)
+        {
+            _context = context;
+            _audit = audit;
+        }
 
         public IActionResult OnGet(int id)
         {
@@ -22,6 +28,11 @@ namespace FlowStock_Backend.Pages.Users
 
             user.Active = !user.Active;
             _context.SaveChanges();
+
+            _audit.Log("Toggle", "User",
+                HttpContext.Session.GetString("UserName"),
+                $"User: {user.Name} | Active: {user.Active}");
+
             return RedirectToPage("/Users/Index");
         }
     }

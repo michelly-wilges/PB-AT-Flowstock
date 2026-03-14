@@ -1,6 +1,7 @@
-using Microsoft.EntityFrameworkCore;
+using FlowStock_Backend;
 using FlowStock_Backend.Data;
 using FlowStock_Backend.Models;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,8 @@ builder.Services.AddSession(options =>
 });
 
 builder.Environment.EnvironmentName = "Development";
+builder.Services.AddScoped<AuditService>();
+
 
 var app = builder.Build();
 
