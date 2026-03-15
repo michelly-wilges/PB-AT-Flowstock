@@ -18,12 +18,15 @@ namespace FlowStock_Backend.Pages.Products
 
         [BindProperty]
         public Product Product { get; set; }
+        public List<Supplier> Suppliers { get; set; }
         public string? ErrorMessage { get; set; }
 
         public IActionResult OnGet()
         {
             var check = CheckLogin();
             if (check != null) return check;
+
+            Suppliers = _context.Suppliers.ToList();
             return Page();
         }
 
@@ -45,6 +48,7 @@ namespace FlowStock_Backend.Pages.Products
             catch (Exception ex)
             {
                 ErrorMessage = "Error saving product: " + ex.Message;
+                Suppliers = _context.Suppliers.ToList();
                 return Page();
             }
         }

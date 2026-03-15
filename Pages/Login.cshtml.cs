@@ -34,6 +34,7 @@ namespace FlowStock_Backend.Pages
 
             HttpContext.Session.SetString("UserName", user.Name);
             HttpContext.Session.SetString("UserRole", user.AccessProfile.ProfileName);
+            HttpContext.Session.SetString("UserCpf", user.Cpf);
 
             return RedirectToPage("/Index");
         }

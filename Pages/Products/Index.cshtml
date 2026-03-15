@@ -1,49 +1,51 @@
 @page
 @model FlowStock_Backend.Pages.Products.IndexModel
-
 <h2>Products</h2>
 
-<table border="1">
+@if (!Model.Products.Any())
+{
+    <p style="color:#888; margin-top:20px;">No products registered yet.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Barcode</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Min Stock</th>
+                <th>Supplier</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
 
-    <tr>
-        <th>Name</th>
-        <th>Barcode</th>
-        <th>Description</th>
-        <th>Price</th>
-        <th>Quantity</th>
-        <th>Min Stock</th>
-        <th>Status</th>
-        <th>Actions</th>
-    </tr>
-
-    @foreach (var item in Model.Products)
-    {
-        <tr>
-            <td>@item.Name</td>
-            <td>@item.Barcode</td>
-            <td>@item.Description</td>
-            <td>@item.Price</td>
-            <td>@item.Quantity</td>
-            <td>@item.MinimumStock</td>
-            <td>
-                @if (item.Quantity <= item.MinimumStock)
-                {
-                <span style="color:red">Low Stock</span>
-                }
-                else
-                {
-                <span style="color:green">OK</span>
-                }
-            </td>
-
-            <td>
-                <a class="btn-link-edit" href="/Products/Edit/@item.Id">Edit</a>
-                <a class="btn-link-delete" href="/Products/Delete/@item.Id"
-                   onclick="return confirm('Delete this product?')">Delete</a>
-            </td>
-        </tr>
-    }
-
-</table>
+        <tbody>
+            @foreach (var item in Model.Products)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Barcode</td>
+                    <td>@item.Description</td>
+                    <td>@item.Price</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.MinimumStock</td>
+                    <td>@(item.Supplier?.Name ?? "—")</td>
+                    <td style="color: @(item.Quantity <= item.MinimumStock ? "red" : "green"); font-weight:600;">
+                        @(item.Quantity == 0 ? "Out of Stock" : item.Quantity <= item.MinimumStock ? "Low Stock" : "OK")
+                    </td>
+                    <td>
+                        <a class="btn-link-edit" href="/Products/Edit/@item.Id">Edit</a>
+                        <a class="btn-link-delete" href="/Products/Delete/@item.Id"
+                           onclick="return confirm('Delete this product?')">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
 
 <a class="btn-secondary-link" href="/Products/Create">+ Add New Product</a>

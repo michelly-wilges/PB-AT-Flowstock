@@ -15,6 +15,10 @@ public class Product
     public decimal Price { get; set; }
 
     public int MinimumStock { get; set; }
+
+    public int? SupplierId { get; set; }
+
+    public Supplier? Supplier { get; set; }
 }
 
 /*O Fornecedor representa as empresas que fornecem produtos para o sistema de inventário.

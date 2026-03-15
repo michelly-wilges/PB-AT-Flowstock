@@ -18,13 +18,16 @@ namespace FlowStock_Backend.Pages.Products
 
         [BindProperty]
         public Product Product { get; set; }
+        public List<Supplier> Suppliers { get; set; }
 
         public IActionResult OnGet(int id)
         {
             var check = CheckLogin();
             if (check != null) return check;
+
             Product = _context.Products.Find(id);
             if (Product == null) return NotFound();
+            Suppliers = _context.Suppliers.ToList();
             return Page();
         }
 
