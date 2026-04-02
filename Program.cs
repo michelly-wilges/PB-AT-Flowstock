@@ -1,9 +1,14 @@
-using FlowStock_Backend;
+using Microsoft.EntityFrameworkCore;
 using FlowStock_Backend.Data;
 using FlowStock_Backend.Models;
-using Microsoft.EntityFrameworkCore;
+using FlowStock_Backend;
 
-var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = Directory.GetCurrentDirectory(),
+    WebRootPath = "wwwroot"
+});
 
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -19,7 +24,7 @@ builder.Services.AddSession(options =>
 
 builder.Environment.EnvironmentName = "Development";
 builder.Services.AddScoped<AuditService>();
-
+builder.WebHost.UseContentRoot(Directory.GetCurrentDirectory());
 
 var app = builder.Build();
 
